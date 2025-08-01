@@ -1,0 +1,70 @@
+<!--@subject {{trans "Your affiliate account balance has been updated"}} @-->
+<!--@vars {
+"var account.balance":"Account Balance",
+"var account.balance_formated":"Formatted Account Balance",
+"var customer.name":"Customer Name",
+"var transaction.amount":"Transaction Amount",
+"var transaction.amount_formated":"Formatted Transaction Amount",
+"var transaction.action":"Transaction Action",
+"var transaction.title":"Transaction Title"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">Dear {{trans "%name," name=$recipient.name}}</p>
+
+<p>{{trans "Your affiliate account balance has been updated."}}</p>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td>
+            <table width="100%" class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+                <tr>
+                    <td bgcolor="#EAEAEA" align="center" style="background:#EAEAEA; text-align:center; padding: 10px;">
+                        <h3>{{trans "Transaction Details"}}</h3>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 15px;">
+                        <table width="100%" border="0" cellspacing="0" cellpadding="5">
+                            <tr>
+                                <td><strong>{{trans "Action:"}}</strong></td>
+                                <td>{{var transaction.action}}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>{{trans "Title:"}}</strong></td>
+                                <td>{{var transaction.title}}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>{{trans "Amount:"}}</strong></td>
+                                <td>{{var transaction.amount_formated}}</td>
+                            </tr>
+                            <tr>
+                                <td><strong>{{trans "New Balance:"}}</strong></td>
+                                <td>{{var account.balance_formated}}</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<p>{{trans "Thank you for being part of our affiliate program!"}}</p>
+
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+        <td>
+            <table width="100%" class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
+                <tr width="100%">
+                    <td bgcolor="#EAEAEA" align="center" style="background:#EAEAEA; text-align:center;">
+                        <p>{{trans "Thank you, %store_name" store_name=$store.getFrontendName()}}</p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}} 
